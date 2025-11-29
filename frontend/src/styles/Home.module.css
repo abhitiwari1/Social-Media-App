@@ -1,0 +1,95 @@
+.container {
+    font-family: "Poppins";
+    padding: 1.2rem;
+
+}
+
+.mainContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+    padding-inline: 2rem;
+    height: 80vh;
+}
+
+.mainContainer_left {
+    flex: 0.5;
+}
+
+.mainContainer_right {
+    flex: 0.5;
+}
+.mainContainer_right img {
+    height: 50vh;
+    width: 30vw;
+}
+
+.mainContainer_left > p:nth-child(1){
+    font-size: 2.9rem;
+    background: -webkit-linear-gradient(45deg, #000000, #9d9d9d);
+    background-clip: text;
+    font-weight: bold;
+    -webkit-text-fill-color: transparent;
+}
+
+.mainContainer_left > p:nth-child(2){
+    color: #4D4D4D;
+    font-size: 1.6rem;
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+}
+
+.mainContainer_left > div.buttonJoin {
+    width: fit-content;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+    margin-top: 0.8rem;
+    font-size: 1.4rem;
+    background: rgb(9, 89, 174);
+    color: white;
+    padding-inline: 1.2rem;
+    padding-block: 0.6rem;
+    border-radius: 30px;
+}
+
+@media only screen and (max-width: 600px) {
+    .mainContainer {
+        flex-direction: column;
+        gap: 2rem;
+        padding-top: 1.3rem;
+    }
+
+    .mainContainer_left {
+        flex: 1;
+        padding-top: 15rem;
+    }
+
+    .mainContainer_right {
+        flex: 1;
+    }
+
+    .mainContainer_right img {
+        width: 100%;
+    }
+}
+
+/* Batch_size no of sample to the model will the training process update the weights of the model*/
+/* Z1 = W1X + b1  what is broadcasting in matrix */
+/* Why sofymax is used at the end of classification
+1. Raw scores to probabilities
+2. Normalization
+3. Interpretability & Training */
+
+/* Intution
+. Think of logits as "evidence" for each class
+. Large positive logit -> strong evidence for that class
+. Large negative logit -> strong evidence against that class
+But they aren't probabilities until normalized by softmax.*/
+
+/* Simple normalization vs softmax normalization 
+
+simple normalization works if all the inputs are positive but the logits are unnormalized(positive, negative, etc.)
+it creates the more clean gradient so the after normalization difference between the range of the values is maximum hence increase 
+disnerability and increase the capacity of the model*/
